@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RiverFit Store</title>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --dark: #0f172a;
+      --card: #ffffff;
+      --accent: #6366f1;
+      --accent2: #22c55e;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 60px;
+      gap: 40px;
+    }
+
+    .hero img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+    }
+
+    .hero button {
+      margin-top: 20px;
+    }
+
+    section {
+      padding: 60px;
+    }
+
+    .products {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+    }
+
+    .product {
+      min-width: 250px;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 30px;
+    }
+
+    .info-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent2);
+    }
+
+    input, textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>RiverFit</h2>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#catalogo">Tienda</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO DIFERENTE -->
+<section class="hero">
+  <div>
+    <h1>Llena de energia tus entrenamientos con nuestros suplementos, creatinas y energisantes</h1>
+    <p>Descubre mas de nuestros productos</p>
+    <button onclick="document.getElementById('catalogo').scrollIntoView()">Comprar ahora</button>
+  </div>
+  <img src="OIP.webp">
+</section>
+
+<!-- PRODUCTOS EN SCROLL HORIZONTAL -->
+<section id="catalogo">
+  <h2>Productos Destacados</h2>
+  <div class="products">
+
+    <div class="product">
+      <img src="WhatsApp Image 2026-04-20 at 2.33.32 PM.jpeg">
+      <h3>Proteinas</h3>
+      <p>$45</p>
+      <button onclick="addToCart('Proteinas',20)">Agregar</button>
+    </div>
+
+    <div class="product">
+      <img src="IMG-20260420-WA0014.jpg">
+      <h3>Creatina</h3>
+      <p>$25</p>
+      <button onclick="addToCart('Creatina',35)">Agregar</button>
+    </div>
+
+    <div class="product">
+      <img src="IMG-20260420-WA0016.jpg">
+      <h3>Omega 3</h3>
+      <p>$20</p>
+      <button onclick="addToCart('Omega 3',50)">Agregar</button>
+    </div>
+
+    <div class="product">
+      <img src="IMG-20260420-WA0020.jpg">
+      <h3>Glutamine</h3>
+      <p>$30</p>
+      <button onclick="addToCart('Glutamine',60)">Agregar</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECCIÓN DIVIDIDA DIFERENTE -->
+<section class="info-section">
+
+  <div class="box">
+    <h2>Carrito</h2>
+    <ul id="cart"></ul>
+    <p>Total: $<span id="total">0</span></p>
+  </div>
+
+  <div class="box" id="contacto">
+    <h2>Contacto</h2>
+    <input type="text" placeholder="Nombre">
+    <input type="email" placeholder="Correo">
+    <textarea placeholder="Mensaje"></textarea>
+    <button>Enviar</button>
+  </div>
+
+</section>
+
+<footer>
+  <p>Masaya, Nicaragua</p>
+</footer>
+
+<script>
+  let total = 0;
+
+  function addToCart(product, price) {
+    const cart = document.getElementById('cart');
+    const item = document.createElement('li');
+    item.textContent = product + ' - $' + price;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'X';
+    removeBtn.onclick = function() {
+      cart.removeChild(item);
+      total -= price;
+      document.getElementById('total').textContent = total;
+    };
+
+    item.appendChild(removeBtn);
+    cart.appendChild(item);
+
+    total += price;
+    document.getElementById('total').textContent = total;
+  }
+</script>
+
+</body>
+</html>
